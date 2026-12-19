@@ -1,0 +1,242 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ post.title }} | Modern Journal</title>
+    <meta name="description" content="{{ post.content|striptags|truncatechars:155 }}">
+    <meta property="og:title" content="{{ post.title }}">
+	<meta property="og:description" content="{{ post.content|striptags|truncatechars:155 }}">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="{{ request.build_absolute_uri }}">
+	{% if post.image %}
+		<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.image.url }}">
+	{% endif %}
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="{{ post.title }}">
+	<meta name="twitter:description" content="{{ post.content|striptags|truncatechars:155 }}">
+	<meta property="og:site_name" content="Modern Journal">
+	<meta property="og:locale" content="en_US">
+	<meta property="article:published_time" content="{{ post.created_at|date:'c' }}">
+
+	{% if post.image %}
+		<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.image.url }}">
+	{% endif %}
+	
+	<link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{ post.title|escapejs }}",
+    "description": "{{ post.content|striptags|truncatechars:155|escapejs }}",
+    "mainEntityOfPage": "{{ request.build_absolute_uri }}"
+}
+</script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            MODERN<span> JOURNAL.</span>
+        </a>
+
+        <div class="account-links">
+
+    		<a href="{% url 'home' %}" class="back-home">
+        		← Back to Home
+    		</a>
+
+    		{% if user.is_authenticated %}
+
+        		<a href="{% url 'profile' %}">My Profile</a>
+        		<a href="{% url 'logout' %}">Logout</a>
+
+    			{% else %}
+
+       			 <a href="{% url 'login' %}">Login</a>
+        			<a href="{% url 'register' %}">Register</a>
+
+    	{% endif %}
+
+</div>
+    </div>
+</nav>
+
+
+<section class="article-detail">
+
+    <div class="container">
+
+        <div class="article-header">
+
+            <span class="category-label">
+                {{ post.category }}
+            </span>
+
+            <h1>{{ post.title }}</h1>
+
+            <div class="detail-meta">
+                <span>
+    				By
+    				<a href="{% url 'author_profile' post.author.username %}">
+        				{{ post.author.username }}
+    				</a>
+				</span>
+                <span>{{ post.published_at|date:"F d, Y" }}</span>
+            </div>
+
+        </div>
+
+
+        {% if post.image %}
+        <div class="detail-image">
+            <img src="{{ post.image.url }}" alt="{{ post.title }}">
+        </div>
+        {% endif %}
+
+
+        <div class="article-body">
+            {{ post.content|linebreaks }}
+        </div>
+        <!-- Comments -->
+
+		<div class="comments-section">
+
+    		<h2>Join the Conversation</h2>
+
+    		<form method="POST"
+          	action="{% url 'add_comment' post.slug %}"
+          	class="comment-form">
+
+        	{% csrf_token %}
+
+        		<input
+            	type="text"
+            	name="name"
+            	placeholder="Your Name"
+            	maxlength="100"
+           	 required
+      		  >
+
+        	   <input
+           	 type="email"
+            	name="email"
+            	placeholder="Your Email"
+            	required
+        		>
+
+          	 <textarea
+           	 name="body"
+            	placeholder="Write your comment..."
+            	rows="5"
+           	required
+          	></textarea>
+
+        	    <button type="submit">
+            	  Post Comment
+            	</button>
+    		</form>
+
+
+    <div class="comments-list">
+
+        <h3>Comments ({{ post.comments.count }})</h3>
+
+        {% for comment in post.comments.all %}
+
+            {% if comment.active %}
+
+            <div class="comment-card">
+
+                <h4>{{ comment.name }}</h4>
+
+                <span>
+                    {{ comment.created_at|date:"M d, Y" }}
+                </span>
+
+                <p>{{ comment.body|linebreaksbr }}</p>
+
+            </div>
+
+            {% endif %}
+
+        {% empty %}
+
+            <p>No comments yet. Be the first to comment.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+        
+        <div class="article-author">
+    		<span>WRITTEN BY</span>
+    		<h4>
+        		<a href="{% url 'author_profile' post.author.username %}">
+            		{{ post.author.username }}
+        		</a>
+    		</h4>
+		</div>
+
+    </div>
+
+</section>
+
+
+{% if related_posts %}
+
+<section class="related-section">
+
+    <div class="container">
+
+        <h2>Related Stories</h2>
+
+        <div class="row g-4">
+
+            {% for related in related_posts %}
+
+            <div class="col-md-4">
+
+                <a href="{% url 'post_detail' related.slug %}" class="related-card">
+
+                    {% if related.image %}
+                    <img src="{{ related.image.url }}" alt="{{ related.title }}">
+                    {% endif %}
+
+                    <h4>{{ related.title }}</h4>
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<footer class="footer">
+    <div class="container">
+        <h3>MODERN JOURNAL.</h3>
+        <p>Ideas Worth Sharing. Stories Worth Reading.</p>
+    </div>
+</footer>
+
+</body>
+</html>
