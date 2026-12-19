@@ -1,0 +1,62 @@
+[
+{
+  "model": "blog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Anas",
+    "slug": "Anas"
+  }
+},
+{
+  "model": "blog.category",
+  "pk": 3,
+  "fields": {
+    "name": "Ali",
+    "slug": "ali"
+  }
+},
+{
+  "model": "blog.post",
+  "pk": 3,
+  "fields": {
+    "title": "One Blog",
+    "slug": "one-blog",
+    "image": "posts/IMG_20240616_084013.jpg",
+    "content": "My one Blog",
+    "author": 1,
+    "category": 2,
+    "status": "published",
+    "published_at": "2026-12-11T17:58:31Z",
+    "created_at": "2026-12-11T18:00:17.399Z",
+    "updated_at": "2026-12-11T18:00:17.399Z"
+  }
+},
+{
+  "model": "blog.post",
+  "pk": 4,
+  "fields": {
+    "title": "Your Practical Guide to Become a Professional Journalist: Basic Skills and Starting Steps",
+    "slug": "how-to-become-a-photojournalist-practical-steps-to",
+    "image": "posts/file_000000009270821187fd340fc987cd3e.jpg",
+    "content": "How to Become a News Journalist: Your Comprehensive Guide to Starting from Scratch\r\nNews journalism is more than just a rapid relay of world events; it is a profession dedicated to seeking the truth, simplifying complex information, and placing the reader at the heart of an event with accuracy and objectivity. The good news is that entering this field relies far more on passion, precision, and continuous training than it does on academic degrees alone.\r\nIf you are considering embarking on this journey, this guide will walk you through the process step-by-step—helping you understand the nature of the work, the required skills, and how to get started in practice.\r\nWhat does a news journalist’s day look like?\r\nA news journalist’s day demands both speed and precision. Key tasks include:\r\nMonitoring events: Keeping track of official statements, news agencies, local happenings, and digital platforms to identify significant stories.\r\nVerifying information: Ensuring the accuracy of news, images, or footage before publication, and never relying on a single source without thorough fact-checking.\r\nConducting interviews: Reaching out to witnesses, involved parties, or experts to obtain direct, reliable information.\r\nDrafting news reports: Writing clear, concise content that answers essential questions—free from filler or bias.\r\nEssential skills you need to develop\r\n1. Mastering news writing (the \"inverted pyramid\" structure)\r\nIn news, a reader’s time is precious. Classic news writing follows the \"inverted pyramid\" model: placing the most critical information at the very beginning, followed by supporting details, and finally, less urgent information. Always ensure your report addresses the core questions: Who? What? When? Where? Why?  And how?\r\n2. Possessing a \"Journalistic Sense\"\r\nA journalistic sense is the ability to answer a simple question: Why should people care about this story right now? Not every event is newsworthy; a good journalist knows how to distinguish between a genuine news story, a fleeting piece of information, and mere propaganda.\r\n3. Distinguishing Between News and Opinion\r\nNews presents facts and events as they are, whereas an opinion expresses a viewpoint or an analysis. Confusing the two undermines a writer’s credibility, especially in direct news coverage.\r\n4. Research and Digital Verification Skills\r\nIn this fast-paced era, rumors and old images taken out of context spread rapidly. Learning how to use advanced search techniques and tools to verify images and videos is an indispensable skill for any journalist.\r\n5. Diverse Digital Skills\r\nJournalists can no longer rely solely on text. Proficiency in smartphone photography, audio recording, creating short summaries for social media, and understanding the basics of Search Engine Optimization (SEO) will give you a significant advantage in modern newsrooms.\r\nPractical Steps to Start Today\r\nRead and observe with an analytical eye: Select a few reliable news websites and examine how their headlines are crafted and how the opening lines of each story are written.\r\nPractice writing daily: Choose one news story each day and rewrite it in your own style—aiming for 150 to 250 words—then compare your version with the original to identify your strengths and areas for improvement.\r\nStart by covering your own environment: Look for stories, news, or events happening in your local community, at your university, or within the tech sphere around you.  Stories that resonate with people are easier to follow and richer in authentic detail.\r\nBuild a portfolio on your blog: Use your blog as a space to share your experiences, news, and short reports. Having a collection of actual written work will save you a great deal of effort when applying for internships or job opportunities.\r\nChoose an initial area of focus: Start with a field that sparks your curiosity—such as technology, culture, the economy, sports, or local affairs—to gradually build up your knowledge base and a network of sources.",
+    "author": 2,
+    "category": 3,
+    "status": "published",
+    "published_at": "2026-12-14T14:34:03Z",
+    "created_at": "2026-12-14T14:46:28.991Z",
+    "updated_at": "2026-12-14T18:01:36.455Z"
+  }
+},
+{
+  "model": "blog.comment",
+  "pk": 1,
+  "fields": {
+    "post": 3,
+    "name": "AnasAbsi",
+    "email": "ansmwmn730@gmail.com",
+    "body": "Waw",
+    "created_at": "2026-12-11T18:27:10.839Z",
+    "active": true
+  }
+}
+]

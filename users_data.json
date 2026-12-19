@@ -1,0 +1,38 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$lm61zrlnNUoEzpmKe8FmwZ$mhUfZmRglFmMEdOgI4/QZ48kh+YGFCbhaccfPhVI0IM=",
+    "last_login": "2026-12-09T19:53:55.227Z",
+    "is_superuser": true,
+    "username": "Anas",
+    "first_name": "",
+    "last_name": "",
+    "email": "ansmwmn730@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-09T19:52:27.832Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$VNRKfokBeDhcJFhrWUYbTQ$VQfQRXQubnYtv+lXmkrW9HZQr+3ILkxPelw0WOjRMJI=",
+    "last_login": "2026-12-12T20:24:00.915Z",
+    "is_superuser": false,
+    "username": "gmall",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-12T12:01:05.716Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]
