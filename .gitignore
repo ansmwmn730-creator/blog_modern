@@ -2,18 +2,22 @@
 __pycache__/
 *.py[cod]
 *.pyo
+*.so
 
-# Virtual environment
+# Virtual environments
 venv/
 .venv/
 env/
+ENV/
 
-# Environment variables
+# Environment variables and secrets
 .env
 .env.*
+!.env.example
 
 # Django
 *.log
+local_settings.py
 db.sqlite3
 db.sqlite3-journal
 staticfiles/
@@ -27,3 +31,20 @@ media/
 
 # OS
 .DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+tempCodeRunnerFile.py
