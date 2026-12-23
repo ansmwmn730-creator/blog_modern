@@ -1051,3 +1051,20 @@ body {
         font-size: 13px;
     }
 }
+
+/* Demo Login Button */
+
+.demo-login-btn {
+    background: #fff;
+    color: #c5a46d;
+    border: 1px solid #c5a46d;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.demo-login-btn:hover {
+    background: #c5a46d;
+    color: #fff;
+}
