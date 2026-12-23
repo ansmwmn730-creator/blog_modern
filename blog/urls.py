@@ -9,11 +9,34 @@ urlpatterns = [
     path('category/<slug:slug>/', views.category_detail, name='category_detail'),
 
     path('search/', views.search_posts, name='search_posts'),
-    
-    path('article/<slug:slug>/comment/', views.add_comment, name='add_comment'
-),
-	path('author/<str:username>/', views.author_profile, name='author_profile'),
-	
-	path('author/<str:username>/', views.author_profile, name='author_profile'),
 
-]
+    path(
+        'article/<slug:slug>/comment/',
+        views.add_comment,
+        name='add_comment'
+    ),
+
+    path(
+        'author/<str:username>/',
+        views.author_profile,
+        name='author_profile'
+    ),
+
+    path(
+        'write/',
+        views.create_post,
+        name='create_post'
+    ),
+    
+    path(
+    'article/<slug:slug>/edit/',
+    views.edit_post,
+    name='edit_post'
+),
+
+	path(
+    'article/<slug:slug>/delete/',
+    views.delete_post,
+    name='delete_post'
+),
+]  

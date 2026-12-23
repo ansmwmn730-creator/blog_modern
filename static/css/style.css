@@ -774,3 +774,280 @@ body {
 .pagination-container a:hover {
     background: #555;
 }
+
+/* Create Article Page */
+
+.create-article-section {
+    padding: 75px 0 90px;
+    background: var(--light);
+}
+
+.create-article-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.create-article-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 58px);
+    margin: 18px 0;
+}
+
+.create-article-heading h1 span {
+    color: var(--gold);
+}
+
+.create-article-heading p {
+    color: var(--text);
+    font-size: 15px;
+}
+
+.create-article-card {
+    max-width: 850px;
+    margin: auto;
+    background: #fff;
+    padding: 45px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .04);
+}
+
+.create-article-card label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.create-article-card input,
+.create-article-card select,
+.create-article-card textarea {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+    background: #fcfcfc;
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: .3s;
+}
+
+.create-article-card input:focus,
+.create-article-card select:focus,
+.create-article-card textarea:focus {
+    border-color: var(--gold);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(197, 164, 109, .12);
+}
+
+.create-article-card textarea {
+    resize: vertical;
+    line-height: 1.9;
+}
+
+.create-article-card small {
+    display: block;
+    margin-top: 9px;
+    color: #999;
+    font-size: 12px;
+}
+
+.create-article-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.create-article-actions button {
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.draft-btn {
+    background: white;
+    color: var(--dark);
+    border: 1px solid #ddd;
+}
+
+.draft-btn:hover {
+    background: #f5f5f5;
+}
+
+.publish-btn {
+    background: var(--dark);
+    color: white;
+    border: 1px solid var(--dark);
+}
+
+.publish-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+@media (max-width: 576px) {
+
+    .create-article-section {
+        padding: 45px 0;
+    }
+
+    .create-article-card {
+        padding: 25px 18px;
+    }
+
+    .create-article-actions {
+        flex-direction: column;
+    }
+
+    .create-article-actions button {
+        width: 100%;
+    }
+}
+
+.current-article-image {
+    margin: 12px 0 20px;
+}
+
+.current-article-image img {
+    width: 100%;
+    max-width: 320px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+/* Article Management Actions */
+
+.article-management-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.article-management-actions form {
+    margin: 0;
+}
+
+.edit-article-btn,
+.delete-article-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.edit-article-btn {
+    background: #c5a46d;
+    color: #fff;
+    border: 1px solid #c5a46d;
+}
+
+.edit-article-btn:hover {
+    background: #ae8c56;
+    color: #fff;
+}
+
+.delete-article-btn {
+    background: #fff;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.delete-article-btn:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+@media (max-width: 576px) {
+    .article-management-actions {
+        gap: 8px;
+    }
+
+    .edit-article-btn,
+    .delete-article-btn {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+}
+
+/* Article Management Actions */
+
+.article-management-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.article-management-actions form {
+    margin: 0;
+}
+
+.edit-article-btn,
+.delete-article-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.edit-article-btn {
+    background: #c5a46d;
+    color: #fff;
+    border: 1px solid #c5a46d;
+}
+
+.edit-article-btn:hover {
+    background: #ae8c56;
+    color: #fff;
+}
+
+.delete-article-btn {
+    background: #fff;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.delete-article-btn:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+@media (max-width: 576px) {
+    .article-management-actions {
+        gap: 8px;
+    }
+
+    .edit-article-btn,
+    .delete-article-btn {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+}
