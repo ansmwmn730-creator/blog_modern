@@ -1068,3 +1068,186 @@ body {
     background: #c5a46d;
     color: #fff;
 }
+
+/* =================================
+Modern Journal Hero Background
+================================= */
+
+.hero-section {
+padding: 0 0 75px;
+background: var(--light);
+}
+
+.hero-banner {
+min-height: 680px;
+
+background-image:
+    linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.12),
+        rgba(255,255,255,0.08) 65%,
+        var(--light) 100%
+    ),
+    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85');
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+padding: 75px 15px 100px;
+
+}
+
+.hero-heading {
+text-align: center;
+max-width: 850px;
+margin: 0 auto;
+}
+
+.hero-heading .section-label {
+display: block;
+color: #b38c4e;
+font-size: 14px;
+letter-spacing: 5px;
+margin-bottom: 25px;
+}
+
+.hero-heading h1 {
+font-family: 'Playfair Display', serif;
+font-size: clamp(45px, 7vw, 82px);
+font-weight: 700;
+line-height: 1.15;
+color: #111827;
+margin: 20px 0;
+}
+
+.hero-heading h1 span {
+color: #c5a46d;
+}
+
+.hero-heading p {
+color: #454b56;
+font-size: clamp(15px, 2vw, 21px);
+line-height: 1.8;
+max-width: 680px;
+margin: 25px auto;
+}
+
+.create-post-btn {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+
+color: #2476d2;
+font-size: 20px;
+font-weight: 600;
+
+text-decoration: none;
+margin-top: 10px;
+
+transition: .3s;
+
+}
+
+.create-post-btn:hover {
+color: #1456a3;
+transform: translateY(-3px);
+}
+
+.featured-card {
+margin-top: 45px;
+border-radius: 14px;
+}
+
+/* Mobile Hero */
+
+@media (max-width: 768px) {
+
+    .hero-banner {
+        min-height: 520px;
+        padding: 55px 18px 70px;
+
+        background-size: cover;
+        background-position: 55% center;
+        background-repeat: no-repeat;
+    }
+
+    .hero-heading {
+        padding: 0 5px;
+    }
+
+    .hero-heading .section-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: #b18c4e;
+        font-weight: 700;
+    }
+
+    .hero-heading h1 {
+        font-size: 46px;
+        line-height: 1.2;
+        color: #172033;
+        text-shadow: 0 2px 8px rgba(255,255,255,0.35);
+    }
+
+    .hero-heading p {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #172033;
+        font-weight: 500;
+
+        background: rgba(255,255,255,0.55);
+        padding: 10px 12px;
+        border-radius: 10px;
+        backdrop-filter: blur(4px);
+    }
+
+    .create-post-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        font-size: 16px;
+        font-weight: 700;
+        color: #ffffff !important;
+
+        background: #c5a46d;
+        padding: 12px 22px;
+        border-radius: 8px;
+
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+    .create-post-btn:hover {
+        background: #a88750;
+        color: #ffffff !important;
+    }
+
+    .hero-section {
+        padding-bottom: 45px;
+    }
+
+    .featured-card {
+        margin-top: 30px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .hero-heading h1 {
+        font-size: 39px;
+    }
+
+    .hero-banner {
+        min-height: 470px;
+        background-position: 55% center;
+    }
+
+}
