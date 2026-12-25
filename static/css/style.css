@@ -3,7 +3,7 @@
 :root {
     --dark: #111827;
     --gold: #c5a46d;
-    --light: #f8f8f6;
+    --light: #F1F2F4;
     --text: #777;
 }
 
@@ -14,9 +14,17 @@
 }
 
 body {
-    background: var(--light);
+    background: #F1F2F4 !Important;
     color: var(--dark);
     font-family: 'DM Sans', sans-serif;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer {
+    margin-top: auto;
 }
 
 /* Navbar */
@@ -159,8 +167,8 @@ body {
 /* Articles */
 
 .articles-section {
-    padding: 75px 0;
-    background: white;
+    padding: 75px 0 25px !important;
+    background: #F8FAFC!important;
 }
 
 .section-header {
@@ -1250,4 +1258,43 @@ border-radius: 14px;
         background-position: 55% center;
     }
 
+}
+
+/* Mobile Footer Width Fix */
+
+@media (max-width: 768px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .footer {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        box-sizing: border-box;
+        margin-top: auto;
+    }
+
+    .footer .container {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+.footer {
+	margin-top: auto !important;
+}
+
+.page-content {
+    flex: 1;
+}
+
+.footer {
+    margin-top: auto;
 }
